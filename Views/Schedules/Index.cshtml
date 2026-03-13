@@ -1,0 +1,47 @@
+﻿@model IEnumerable<StudentApp.Models.Schedule>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="container mt-4">
+    <h2>Haftalık Ders Programı</h2>
+    <hr />
+
+    @foreach (var day in Enum.GetValues(typeof(StudentApp.Models.Days)))
+    {
+        // O güne ait ders var mı kontrol ediyoruz (Yoksa boş tablo basmasın)
+        var dayLessons = Model.Where(s => s.Day == (StudentApp.Models.Days)day).OrderBy(s => s.StartTime).ToList();
+
+        @if (dayLessons.Any())
+        {
+            <h4 class="mt-4 text-primary">@day</h4>
+            <table class="table table-hover table-bordered shadow-sm">
+                <thead class="table-dark">
+                    <tr>
+                        <th style="width: 150px;">Saat</th>
+                        <th>Ders Adı</th>
+                        <th>Yer / Sınıf</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in dayLessons)
+                    {
+                        <tr>
+                            <td class="fw-bold">@item.StartTime.ToString(@"hh\:mm")</td>
+                            <td>@item.CourseName</td>
+                            <td><span class="badge bg-info text-dark">@item.Location</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info mt-4">
+            Henüz ders programı eklenmemiş.
+        </div>
+    }
+</div>

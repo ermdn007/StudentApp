@@ -1,0 +1,32 @@
+bin/
+obj/
+*.user
+*.log
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio
+.vs/
+
+# NuGet
+packages/
+*.nupkg
+
+# ASP.NET publish output
+wwwroot/dist/
+wwwroot/lib/
+
+# Rider / JetBrains
+.idea/
+
+# Resharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+
+# DotCover
+*.dotCover
+
+# Others
+*.swp
+*.tmp
